@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MNIST Digit Recognizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>MNIST Digit Recognizer</h1>
+
+        <div class="upload-section">
+            <input type="file" id="imageUpload" accept="image/png, image/jpeg">
+            <label for="imageUpload" class="upload-button">Choose Image</label>
+            <p>Upload a grayscale image of a digit (PNG or JPG).</p>
+        </div>
+
+        <div class="image-preview-section">
+            <h2>Original Image Preview</h2>
+            <img id="originalImagePreview" src="#" alt="Image Preview" style="display: none;">
+            <p id="noImageSelected">No image selected</p>
+            <button id="predictButton" disabled>Predict Digit</button>
+        </div>
+        
+        <div class="preprocessed-image-section">
+            <h2>Preprocessed Image (what the model saw)</h2>
+            <img id="preprocessedImageDisplay" src="#" alt="Preprocessed Image" style="display: none;">
+            <p id="noPreprocessedImage">Image will appear here after prediction</p>
+        </div>
+
+        <div class="results-section">
+            <h2>Prediction Results</h2>
+            <div id="loading" class="loading" style="display: none;">Loading...</div>
+            <p><strong>Predicted Digit:</strong> <span id="predictedDigit">N/A</span></p>
+            <div class="probabilities-container">
+                <strong>Probabilities:</strong>
+                <ul id="probabilitiesList">
+                    <li>0: <span class="prob-value">N/A</span></li>
+                    <li>1: <span class="prob-value">N/A</span></li>
+                    <li>2: <span class="prob-value">N/A</span></li>
+                    <li>3: <span class="prob-value">N/A</span></li>
+                    <li>4: <span class="prob-value">N/A</span></li>
+                    <li>5: <span class="prob-value">N/A</span></li>
+                    <li>6: <span class="prob-value">N/A</span></li>
+                    <li>7: <span class="prob-value">N/A</span></li>
+                    <li>8: <span class="prob-value">N/A</span></li>
+                    <li>9: <span class="prob-value">N/A</span></li>
+                </ul>
+            </div>
+            <p id="errorMessage" class="error-message" style="display: none;"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
